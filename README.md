@@ -3,8 +3,6 @@
 Versione Flutter di Arrocco, app di supporto per chi gioca a scacchi su [Lichess](https://lichess.org).
 Implementa un sottoinsieme dell'[app Kotlin](https://github.com/StoccheZ/arrocco-kotlin): profilo con i rating, puzzle del giorno e storico dei puzzle.
 
-Progetto d'esame del corso di **Programmazione Mobile**, Università Politecnica delle Marche.
-Autore: **Emilio Lamberti** (matricola 1119527), progetto individuale.
 
 ## Funzionalità
 
