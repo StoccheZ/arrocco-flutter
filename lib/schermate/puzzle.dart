@@ -25,7 +25,7 @@ class SchermataPuzzle extends StatefulWidget {
   State<SchermataPuzzle> createState() => _SchermataPuzzleState();
 }
 
-class _SchermataPuzzleState extends State<SchermataPuzzle> {
+class _SchermataPuzzleState extends State<SchermataPuzzle> with WidgetsBindingObserver {
   /// Pausa prima della risposta dell'avversario, per far vedere la mossa giocata.
   static const Duration _ritardoRisposta = Duration(milliseconds: 600);
 
@@ -42,7 +42,27 @@ class _SchermataPuzzleState extends State<SchermataPuzzle> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _carica();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  /// Quando l'app torna in primo piano (es. riaperta il giorno dopo) si controlla
+  /// che il puzzle mostrato sia quello di oggi; altrimenti si ricarica.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState stato) {
+    final puzzle = _puzzle;
+    if (stato == AppLifecycleState.resumed &&
+        !_caricamento &&
+        puzzle != null &&
+        puzzle.giorno != giornoDi(DateTime.now())) {
+      _carica();
+    }
   }
 
   Future<void> _carica() async {

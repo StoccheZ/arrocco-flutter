@@ -79,6 +79,17 @@ class ArroccoDatabase {
     return righe.isEmpty ? null : Puzzle.daRiga(righe.first);
   }
 
+  /// Sposta un puzzle a un altro giorno, senza toccarne esito ed errori.
+  Future<void> spostaGiorno(String id, String giorno) async {
+    await (await _database).update(
+      'puzzle',
+      {'giorno': giorno},
+      where: 'id = ?',
+      whereArgs: [id],
+      conflictAlgorithm: ConflictAlgorithm.ignore,
+    );
+  }
+
   /// Inserisce un puzzle; se esiste già non lo sovrascrive, così l'esito resta (IGNORE).
   Future<void> inserisciPuzzle(Puzzle puzzle) async {
     await (await _database).insert(
