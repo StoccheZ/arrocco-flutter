@@ -30,11 +30,9 @@ class RatingCadenza {
   /// true se il rating è ancora provvisorio (poche partite giocate).
   final bool provvisorio;
 
-  /// Nome della cadenza da mostrare, es. "Classica".
   String get etichetta => cadenzeGestite[chiave] ?? chiave;
 }
 
-/// Profilo Lichess dell'utente con i rating delle cadenze giocate.
 class Utente {
   const Utente({required this.id, required this.username, required this.rating});
 
@@ -92,14 +90,12 @@ class Puzzle {
     this.errori = 0,
   });
 
-  /// Identificativo Lichess del puzzle, es. "bNUjA".
   final String id;
 
   /// Giorno in cui è stato proposto, formato "aaaa-mm-gg".
   final String giorno;
   final String fen;
 
-  /// Mosse della soluzione in formato UCI.
   final List<String> soluzione;
 
   /// Mossa dell'avversario che ha portato alla posizione, da evidenziare.
@@ -123,7 +119,6 @@ class Puzzle {
     );
   }
 
-  /// Riga letta dalla tabella "puzzle".
   factory Puzzle.daRiga(Map<String, Object?> riga) {
     final soluzione = riga['soluzione'] as String;
     return Puzzle(

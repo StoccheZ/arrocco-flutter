@@ -12,7 +12,6 @@ enum EsitoPuzzle {
   /// Valore salvato nella colonna "esito" (gli stessi nomi dell'app Kotlin).
   final String codice;
 
-  /// Testo da mostrare all'utente.
   final String etichetta;
 
   /// Esito corrispondente al codice salvato; DA_FARE se sconosciuto.

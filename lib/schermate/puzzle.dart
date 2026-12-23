@@ -6,7 +6,6 @@ import '../logica/puzzle.dart';
 import '../logica/scacchi.dart';
 import '../widget/scacchiera.dart';
 
-/// Messaggio mostrato sopra la scacchiera.
 enum _Messaggio { toccaATe, corretta, sbagliata, risolto, soluzione, giaAffrontato }
 
 /// Puzzle del giorno da risolvere sulla scacchiera (RF3, RF4, RF5).

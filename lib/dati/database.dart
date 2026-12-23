@@ -73,7 +73,6 @@ class ArroccoDatabase {
     return righe.isEmpty ? null : Puzzle.daRiga(righe.first);
   }
 
-  /// Puzzle con l'id indicato, oppure null.
   Future<Puzzle?> puzzlePerId(String id) async {
     final righe = await (await _database).query('puzzle', where: 'id = ?', whereArgs: [id], limit: 1);
     return righe.isEmpty ? null : Puzzle.daRiga(righe.first);
@@ -109,7 +108,6 @@ class ArroccoDatabase {
     );
   }
 
-  /// Tutti i puzzle affrontati, dal più recente (RF6).
   Future<List<Puzzle>> storicoPuzzle() async {
     final righe = await (await _database).query('puzzle', orderBy: 'giorno DESC');
     return righe.map(Puzzle.daRiga).toList();

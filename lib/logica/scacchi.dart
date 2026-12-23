@@ -2,22 +2,17 @@
 /// lettura del FEN e applicazione delle mosse UCI, senza verifica della legalità.
 library;
 
-/// Colore di un pezzo.
 enum ColorePezzo {
   bianco,
   nero;
 
-  /// Colore dell'avversario.
   ColorePezzo get opposto => this == bianco ? nero : bianco;
 
-  /// Nome da mostrare, es. "Bianco".
   String get nome => this == bianco ? 'Bianco' : 'Nero';
 }
 
-/// Tipo di un pezzo degli scacchi.
 enum TipoPezzo { re, donna, torre, alfiere, cavallo, pedone }
 
-/// Un pezzo: tipo e colore.
 class Pezzo {
   const Pezzo(this.tipo, this.colore);
 
@@ -50,7 +45,6 @@ class Casa {
   final int colonna;
   final int riga;
 
-  /// Nome in notazione algebrica, es. "e4".
   String get nome => '${String.fromCharCode('a'.codeUnitAt(0) + colonna)}${riga + 1}';
 
   @override
@@ -71,7 +65,6 @@ class Posizione {
   final Map<Casa, Pezzo> pezzi;
   final ColorePezzo turno;
 
-  /// Pezzo presente nella casa indicata, oppure null se è vuota.
   Pezzo? pezzoIn(Casa casa) => pezzi[casa];
 
   /// Applica una mossa in formato UCI (es. "e2e4", "e7e8q").

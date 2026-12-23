@@ -41,10 +41,8 @@ class PuzzleRepository {
     }
   }
 
-  /// Salva esito ed errori del puzzle.
   Future<void> salvaEsito(Puzzle puzzle) =>
       _database.aggiornaEsito(puzzle.id, puzzle.esito, puzzle.errori);
 
-  /// Tutti i puzzle affrontati, dal più recente (RF6).
   Future<List<Puzzle>> storico() => _database.storicoPuzzle();
 }
